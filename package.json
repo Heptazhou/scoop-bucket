@@ -11,7 +11,7 @@
 		"make": "pwsh bin/checkver.ps1 -ForceUpdate && prettier bucket/**/*.json -w",
 		"sync": "pwsh bin/checkver.ps1 -ForceUpdate && dos2unix bucket/**/*.json",
 		"test": "pwsh bin/missing-checkver.ps1 && pwsh bin/checkurls.ps1",
-		"postupd": "replace-in-file \"<!doctype\" \"<!DOCTYPE\" node_modules/prettier/*/*"
+		"postupd": "replace-in-file \"<!doctype\" \"<!DOCTYPE\" node_modules/prettier/**/*"
 	},
 	"devDependencies": {
 		"dos2unix-cli": "^1.0.1",
