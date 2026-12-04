@@ -11,9 +11,9 @@
 			"extract_dir": "julia-1.10.14"
 		},
 		"32bit": {
-			"url": "https://julialang-s3.julialang.org/bin/winnt/x86/1.10/julia-1.10.13-win32.zip",
-			"hash": "0952d22eaa4efa99d46082540ee5fe9e1464e5e0f4ca886424b613a6fe8afcea",
-			"extract_dir": "julia-1.10.13"
+			"url": "https://julialang-s3.julialang.org/bin/winnt/x86/1.10/julia-1.10.14-win32.zip",
+			"hash": "a5ca69f3e735ce2572eb477ca277d259fc263b919cfff35008b87209609061a0",
+			"extract_dir": "julia-1.10.14"
 		}
 	},
 	"bin": "bin\\julia.exe",
@@ -28,8 +28,8 @@
 				"extract_dir": "julia-$version"
 			},
 			"32bit": {
-				"url": "https://julialang-s3.julialang.org/bin/winnt/x86/$majorVersion.$minorVersion/julia-1.10.13-win32.zip",
-				"extract_dir": "julia-1.10.13"
+				"url": "https://julialang-s3.julialang.org/bin/winnt/x86/$majorVersion.$minorVersion/julia-$version-win32.zip",
+				"extract_dir": "julia-$version"
 			}
 		},
 		"hash": {

@@ -15,7 +15,7 @@
 	},
 	"devDependencies": {
 		"dos2unix-cli": "^1.0.1",
-		"prettier": "^3.10.1",
+		"prettier": "^3.10.2",
 		"replace-in-file": "^9.0.0"
 	},
 	"engines": {
