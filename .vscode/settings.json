@@ -2,12 +2,9 @@
 	"[json]": {
 		"editor.formatOnSave": true
 	},
-	"[powershell]": {
-		"editor.formatOnSave": true
-	},
 	"json.schemas": [
 		{
-			"url": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+			"url": "https://github.com/Heptazhou/Scoop/raw/master/schema.json",
 			"fileMatch": ["bucket/**/*.json"]
 		}
 	]

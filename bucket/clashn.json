@@ -12,10 +12,7 @@
 	},
 	"shortcuts": [["clashN.exe", "clashN"]],
 	"persist": "guiConfigs",
-	"checkver": {
-		"url": "https://api.github.com/repos/2dust/clashN/releases/latest",
-		"jsonpath": "$.tag_name"
-	},
+	"checkver": { "github": "https://github.com/2dust/clashN" },
 	"autoupdate": {
 		"architecture": {
 			"64bit": {

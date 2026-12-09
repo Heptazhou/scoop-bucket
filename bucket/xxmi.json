@@ -5,8 +5,8 @@
 	"url": "https://github.com/SpectrumQT/XXMI-Launcher/releases/download/v2.5.0/XXMI-Launcher-Portable-v2.5.0.zip",
 	"hash": "b519f223c8fa9493ecfae0661524d281d8086041d4413fcef0223dfb80d30493",
 	"license": "GPL-3.0-only",
-	"shortcuts": [["Resources\\Bin\\XXMI Launcher.exe", "XXMI Launcher"]],
-	"bin": [["Resources\\Bin\\XXMI Launcher.exe", "xxmi"]],
+	"shortcuts": [["Resources/Bin/XXMI Launcher.exe", "XXMI Launcher"]],
+	"bin": [["Resources/Bin/XXMI Launcher.exe", "xxmi"]],
 	"persist": [
 		"EFMI",
 		"GIMI",
@@ -21,7 +21,9 @@
 	"post_install": [
 		"$f=\"$dir/Backups/XXMI Launcher Config.json\"",
 		"$g=\"$dir/XXMI Launcher Config.json\"",
-		"if ((Test-Path $f) -and !(Test-Path $g)) { cp $f $g }"
+		"if ( (Test-Path -LiteralPath $f) -and",
+		"    !(Test-Path -LiteralPath $g) )",
+		"    { Copy-Item -LiteralPath $f $g }"
 	],
 	"checkver": { "github": "https://github.com/SpectrumQT/XXMI-Launcher" },
 	"autoupdate": {
