@@ -1,0 +1,6 @@
+[deps]
+Exts = "0b12d779-4123-4875-9d6c-e33c2e29e2c9"
+JSON5 = "275fdaeb-5887-4102-8704-6b08b28f797b"
+
+[compat]
+julia = "≥ 1.13"

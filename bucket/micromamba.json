@@ -14,9 +14,7 @@
 	"post_install": "micromamba shell init -q -s powershell",
 	"pre_uninstall": "micromamba shell deinit -s powershell",
 	"env_set": { "MAMBA_ROOT_PREFIX": "$persist_dir" },
-	"checkver": {
-		"github": "https://github.com/mamba-org/micromamba-releases"
-	},
+	"checkver": { "github": "https://github.com/mamba-org/micromamba-releases" },
 	"autoupdate": {
 		"architecture": {
 			"64bit": {

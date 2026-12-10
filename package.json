@@ -5,15 +5,18 @@
 	"license": "AGPL-3.0-only",
 	"private": true,
 	"scripts": {
-		"rst": "pnpm up -f && pnpm postupd",
-		"upd": "pnpm up --latest && pnpm dedupe && pnpm up -s",
+		"rst": "pnpm julia-init && pnpm up -f && pnpm postupd",
+		"upd": "pnpm julia-updt && pnpm up --latest && pnpm dedupe && pnpm up -s",
 		"hash": "pwsh bin/checkhashes.ps1 -UseCache",
 		"make": "pwsh bin/checkver.ps1 -ForceUpdate",
-		"sync": "pwsh bin/checkver.ps1 -ForceUpdate",
+		"sync": "pwsh bin/formatjson.ps1",
 		"test": "pwsh bin/missing-checkver.ps1 && pwsh bin/checkurls.ps1",
+		"julia": "julia --startup-file=no --project",
 		"postupd": "replace-in-file '<!doctype' '<!DOCTYPE' node_modules/prettier/**/*",
-		"postmake": "prettier bucket/**/*.json -w",
-		"postsync": "dos2unix bucket/**/*.json"
+		"postmake": "pnpm julia make.jl && prettier bucket/**/*.json -w",
+		"postsync": "pnpm julia make.jl && dos2unix bucket/**/*.json",
+		"julia-init": "pnpm julia -e 'using Pkg; Pkg.instantiate()'",
+		"julia-updt": "pnpm julia -e 'using Pkg; Pkg.update()'"
 	},
 	"devDependencies": {
 		"dos2unix-cli": "^1.0.1",

@@ -1,6 +1,7 @@
 // https://prettier.io/docs/options
 {
 	objectWrap: "collapse", // "preserve" | "collapse"
+	printWidth: 100, // 80
 	tabWidth: 4, // 2
 	useTabs: true, // false
 }
