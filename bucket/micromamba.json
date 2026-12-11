@@ -10,10 +10,10 @@
 			"extract_dir": "Library/bin"
 		}
 	},
+	"env_set": { "MAMBA_ROOT_PREFIX": "$persist_dir" },
 	"bin": ["micromamba.exe", ["micromamba.exe", "mamba"]],
 	"post_install": "micromamba shell init -q -s powershell",
 	"pre_uninstall": "micromamba shell deinit -s powershell",
-	"env_set": { "MAMBA_ROOT_PREFIX": "$persist_dir" },
 	"checkver": { "github": "https://github.com/mamba-org/micromamba-releases" },
 	"autoupdate": {
 		"architecture": {

@@ -15,6 +15,7 @@
 			"extract_dir": "mingw32"
 		}
 	},
+	"env_add_path": "bin",
 	"post_install": [
 		"& ( Get-Process -Id $PID ).ProcessName -nop -c {",
 		"    Set-Location -LiteralPath $args[0]; Set-Location bin",
@@ -22,7 +23,6 @@
 		"    Move-Item curl-ca-bundle.crt curl-ca-bundle.crt.txt -Force -ErrorAction Ignore",
 		"} -args $dir"
 	],
-	"env_add_path": "bin",
 	"checkver": {
 		"regex": "/(?<gcc>[0-9.]+)(?<thread>posix)(?<clang>-[0-9.]+)?-(?<mingw>[0-9.]+)-(?<crt>msvcrt)-(?<release>r[0-9]+)/.+-llvm-(?<llvm>[0-9.]+)-",
 		"replace": "${gcc}-${llvm}-${mingw}-${release}"
