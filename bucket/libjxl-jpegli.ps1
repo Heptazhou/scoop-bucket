@@ -1,2 +1,2 @@
-# post_install
+# pre_install
 Get-ChildItem -LiteralPath $dir *.exe -Exclude *jpegli* | Remove-Item

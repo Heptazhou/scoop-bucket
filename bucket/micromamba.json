@@ -1,6 +1,6 @@
 {
 	"version": "2.10.0-0",
-	"description": "The fast cross-platform package manager (statically linked version)",
+	"description": "The Fast Cross-Platform Package Manager (statically linked version)",
 	"homepage": "https://github.com/mamba-org/mamba",
 	"license": "BSD-3-Clause",
 	"architecture": {

@@ -1,5 +1,5 @@
 {
-	"version": "17.22",
+	"version": "17.22+2026-12-09",
 	"description": "Find out what files, registry keys and other objects processes have open, which DLLs they have loaded, and more.",
 	"homepage": "https://docs.microsoft.com/sysinternals/downloads/process-explorer",
 	"license": {
@@ -10,21 +10,25 @@
 	"hash": "6de3a2e79344720eadb5751817d5eaa35b8fdd5541fbc25e08f21f69e3884a22",
 	"architecture": {
 		"64bit": {
-			"bin": [["procexp64.exe", "procexp"]],
-			"shortcuts": [["procexp64.exe", "SysInternals/Process Explorer", "/accepteula"]]
-		},
-		"32bit": {
-			"bin": "procexp.exe",
-			"shortcuts": [["procexp.exe", "SysInternals/Process Explorer", "/accepteula"]]
+			"pre_install": [
+				"Copy-Item $dir/procexp.exe -LiteralPath $dir/procexp64.exe",
+				"Get-ChildItem -LiteralPath $dir *.exe -Exclude procexp.exe | Remove-Item"
+			]
 		},
 		"arm64": {
-			"bin": [["procexp64a.exe", "procexp"]],
-			"shortcuts": [["procexp64a.exe", "SysInternals/Process Explorer", "/accepteula"]]
+			"pre_install": [
+				"Copy-Item $dir/procexp.exe -LiteralPath $dir/procexp64a.exe",
+				"Get-ChildItem -LiteralPath $dir *.exe -Exclude procexp.exe | Remove-Item"
+			]
 		}
 	},
+	"bin": "procexp.exe",
+	"shortcuts": [["procexp.exe", "SysInternals/Process Explorer", "/accepteula"]],
+	"pre_install": "Get-ChildItem -LiteralPath $dir *.exe -Exclude procexp.exe | Remove-Item",
 	"checkver": {
 		"url": "https://github.com/MicrosoftDocs/sysinternals/raw/main/sysinternals/downloads/process-explorer.md",
-		"regex": "(?m)^# *Process *Explorer *v([0-9.]+)"
+		"regex": "(?sm)^ms[.]date: +(?<m>[0-9]{2})/(?<d>[0-9]{2})/(?<y>[0-9]{4,}).+^# +Process +Explorer +v(?<v>[0-9.]+)",
+		"replace": "${v}+${y}-${m}-${d}"
 	},
 	"autoupdate": { "url": "https://download.sysinternals.com/files/ProcessExplorer.zip" }
 }

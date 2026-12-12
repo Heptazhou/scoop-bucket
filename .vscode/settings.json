@@ -5,6 +5,7 @@
 	},
 	"json.schemas": [
 		{
+			// "url": "https://github.com/ScoopInstaller/Scoop/raw/master/schema.json",
 			"url": "https://github.com/Heptazhou/Scoop/raw/master/schema.json",
 			"fileMatch": ["bucket/**/*.json"],
 		},

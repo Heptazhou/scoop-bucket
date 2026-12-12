@@ -1,7 +1,7 @@
 {
 	"version": "1.13.5",
-	"description": "The Julia programming language",
-	"homepage": "https://julialang.org/",
+	"description": "The Julia Programming Language",
+	"homepage": "https://github.com/JuliaLang/julia",
 	"license": "MIT",
 	"notes": "The `juliaup` tool supports installing and using different versions of Julia simultaneously.",
 	"architecture": {

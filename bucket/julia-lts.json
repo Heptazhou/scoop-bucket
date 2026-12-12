@@ -1,7 +1,7 @@
 {
 	"version": "1.10.14",
-	"description": "The Julia programming language (Long-Term Support)",
-	"homepage": "https://julialang.org/",
+	"description": "The Julia Programming Language (Long-Term Support)",
+	"homepage": "https://github.com/JuliaLang/julia",
 	"license": "MIT",
 	"notes": "The `juliaup` tool supports installing and using different versions of Julia simultaneously.",
 	"architecture": {

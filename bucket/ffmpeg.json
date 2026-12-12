@@ -1,0 +1,31 @@
+{
+	"version": "9.1",
+	"description": "A complete, cross-platform solution to record, convert and stream audio and video. (shared build)",
+	"homepage": "https://github.com/FFmpeg/FFmpeg",
+	"license": "LGPL-3.0-or-later",
+	"architecture": {
+		"64bit": {
+			"url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build-shared.7z",
+			"hash": "6bc6f09cd4379ed914489728044c1e0115861a9d47f7a1c07d71b8bec02708d7"
+		}
+	},
+	"env_add_path": "bin",
+	"env_set": { "FFMPEG_DIR": "$dir" },
+	"persist": "fonts",
+	"pre_install": [
+		"& ( Get-Process -Id $PID ).ProcessName -nop -c { Set-Location $args[0]",
+		"    Set-Content -Encoding ascii ffmpeg.cmd '@ffmpeg.exe -hide_banner -hwaccel auto %*'",
+		"    Set-Content -Encoding ascii ffplay.cmd '@ffplay.exe -hide_banner -hwaccel auto %*'",
+		"    Set-Content -Encoding ascii ffprobe.cmd '@ffprobe.exe -hide_banner -hwaccel auto %*'",
+		"} -args (Get-Item -ErrorAction Stop -LiteralPath $dir/bin)"
+	],
+	"checkver": { "github": "https://github.com/GyanD/codexffmpeg" },
+	"autoupdate": {
+		"architecture": {
+			"64bit": {
+				"url": "https://github.com/GyanD/codexffmpeg/releases/download/$version/ffmpeg-$version-full_build-shared.7z",
+				"extract_dir": "ffmpeg-$version-full_build-shared"
+			}
+		}
+	}
+}

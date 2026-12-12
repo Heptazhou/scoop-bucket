@@ -16,7 +16,9 @@ using Exts
 using JSON5: json, parse
 
 const dir = "bucket"
-const esc(s::Vector{String}) = replace.(s, '\t' => ' '^4)
+const esc = (s::Vector{<:AbstractString}) -> replace.(s, '\t' => ' '^4)
+const key = ["pre_install", "post_install", "pre_uninstall", "post_uninstall"]
+const rex = r""" "(pre|post)_(un)?install": """x
 
 const fs = filter!(Fix1(isfile, dir), readdir(dir))
 const js = filter!(endswith(".json"), copy(fs))
@@ -28,8 +30,12 @@ for p ∈ ps
 	x = 1 ≡ length(v) ? only(v) : (v)
 	for f ∈ filter(startswith(q), js)
 		d = parse(readstr("$dir/$f"))
-		d["post_install"] ≠ x ? d["post_install"] = x : continue
-		@info write("$dir/$f", json(d, 4)) => f
+		e = true
+		for k ∈ key
+			x ≠ get(d, k, x) && (d[k] = x; e = false)
+		end
+		w = e ? () : (; written = write("$dir/$f", json(d, 4)))
+		@info filter(∈(keys(d)), key) => f w...
 	end
 end
 
