@@ -6,14 +6,15 @@
 	"architecture": {
 		"64bit": {
 			"url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build-shared.7z",
-			"hash": "6bc6f09cd4379ed914489728044c1e0115861a9d47f7a1c07d71b8bec02708d7"
+			"hash": "6bc6f09cd4379ed914489728044c1e0115861a9d47f7a1c07d71b8bec02708d7",
+			"extract_dir": "ffmpeg-9.1-full_build-shared"
 		}
 	},
 	"env_add_path": "bin",
 	"env_set": { "FFMPEG_DIR": "$dir" },
 	"persist": "fonts",
 	"pre_install": [
-		"& ( Get-Process -Id $PID ).ProcessName -nop -c { Set-Location $args[0]",
+		"& ( Get-Process -Id $PID ).ProcessName -nop -c { $args[0] | Set-Location",
 		"    Set-Content -Encoding ascii ffmpeg.cmd '@ffmpeg.exe -hide_banner -hwaccel auto %*'",
 		"    Set-Content -Encoding ascii ffplay.cmd '@ffplay.exe -hide_banner -hwaccel auto %*'",
 		"    Set-Content -Encoding ascii ffprobe.cmd '@ffprobe.exe -hide_banner -hwaccel auto %*'",

@@ -16,7 +16,7 @@
 	"env_set": { "PNPM_HOME": "$persist_dir" },
 	"bin": ["pnpm.exe", ["pnpm.exe", "pnpx", "dlx"]],
 	"post_install": [
-		"& ( Get-Process -Id $PID ).ProcessName -nop -c { Set-Location $args[0]",
+		"& ( Get-Process -Id $PID ).ProcessName -nop -c { $args[0] | Set-Location",
 		"    pnpm config set enable-global-virtual-store true",
 		"    pnpm config set shell-emulator true",
 		"    $exe = '.tools/pnpm-exe'; $dir = $args[0] -replace '\\\\', '/'",

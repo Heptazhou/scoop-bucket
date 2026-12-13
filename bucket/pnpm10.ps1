@@ -1,5 +1,5 @@
 # post_install
-& ( Get-Process -Id $PID ).ProcessName -nop -c { Set-Location $args[0]
+& ( Get-Process -Id $PID ).ProcessName -nop -c { $args[0] | Set-Location
 	pnpm config set enable-global-virtual-store true
 	pnpm config set shell-emulator true
 	# https://github.com/pnpm/pnpm/blob/release/10/packages/plugin-commands-setup/src/setup.ts
