@@ -11,7 +11,7 @@
 		"make": "pwsh bin/checkver.ps1 -ForceUpdate",
 		"sync": "pwsh bin/formatjson.ps1",
 		"test": "pwsh bin/missing-checkver.ps1 && pwsh bin/checkurls.ps1",
-		"julia": "julia --startup-file=no --project",
+		"julia": "julia --startup-file=no",
 		"postupd": "replace-in-file '<!doctype' '<!DOCTYPE' node_modules/prettier/**/*",
 		"postmake": "pnpm julia make.jl && prettier bucket/**/*.json -w",
 		"postsync": "pnpm julia make.jl && dos2unix bucket/**/*.json",
@@ -20,7 +20,7 @@
 	},
 	"devDependencies": {
 		"dos2unix-cli": "^1.0.1",
-		"prettier": "^3.10.2",
+		"prettier": "^3.10.3",
 		"replace-in-file": "^9.0.0"
 	},
 	"engines": {
