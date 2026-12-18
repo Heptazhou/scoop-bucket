@@ -2,10 +2,7 @@
 	"version": "17.22+2026-12-09",
 	"description": "Find out what files, registry keys and other objects processes have open, which DLLs they have loaded, and more.",
 	"homepage": "https://docs.microsoft.com/sysinternals/downloads/process-explorer",
-	"license": {
-		"identifier": "Freeware",
-		"url": "https://docs.microsoft.com/sysinternals/license-terms"
-	},
+	"license": { "identifier": "Freeware", "url": "https://docs.microsoft.com/sysinternals/license-terms" },
 	"url": "https://download.sysinternals.com/files/ProcessExplorer.zip",
 	"hash": "6de3a2e79344720eadb5751817d5eaa35b8fdd5541fbc25e08f21f69e3884a22",
 	"architecture": {

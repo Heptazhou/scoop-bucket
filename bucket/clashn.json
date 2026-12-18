@@ -15,9 +15,7 @@
 	"checkver": { "github": "https://github.com/2dust/clashN" },
 	"autoupdate": {
 		"architecture": {
-			"64bit": {
-				"url": "https://github.com/2dust/clashN/releases/download/$version/clashN.zip"
-			}
+			"64bit": { "url": "https://github.com/2dust/clashN/releases/download/$version/clashN.zip" }
 		}
 	}
 }
