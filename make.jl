@@ -26,7 +26,8 @@ const ps = filter!(endswith(".ps1"), copy(fs))
 
 for p ∈ ps
 	q = first(splitext(p))
-	v = esc(filter!(contains(r"^\s*[^\s#]"), readlines("$dir/$p")))
+	s = readstr("$dir/$p")
+	v = esc(filter!(contains(r"^\s*[^\s#]"), split(s, '\n')))
 	x = 1 ≡ length(v) ? only(v) : (v)
 	for f ∈ filter(startswith(q), js)
 		d = parse(readstr("$dir/$f"))

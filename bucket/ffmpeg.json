@@ -1,6 +1,6 @@
 {
 	"version": "9.1",
-	"description": "A complete, cross-platform solution to record, convert and stream audio and video. (shared build)",
+	"description": "A complete, cross-platform solution to record, convert and stream audio and video (shared build)",
 	"homepage": "https://github.com/FFmpeg/FFmpeg",
 	"license": "LGPL-3.0-or-later",
 	"architecture": {
